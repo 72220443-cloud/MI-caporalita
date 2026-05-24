@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:pink;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:550px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    color:#ff2e63;
+}
+
+p{
+    color:#555;
+    line-height:1.5;
+}
+
+.question{
+    font-size:25px;
+    margin-top:20px;
+    color:#ff2e63;
+    font-weight:bold;
+}
+
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#57cc99;
+    color:white;
+
+    position:absolute;
+
+    left:120px;
+}
+
+
+#no{
+    background:#ff4d6d;
+    color:white;
+
+    position:fixed;
+
+    width:120px;
+    height:50px;
+
+    padding:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    white-space:nowrap;
+
+    top:545px;
+    left:60%;
+
+    transition:none;
+}
+#startBtn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ff2e63;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:left 0.15s, top 0.15s;
+
+    position:static;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}   
+#startBtn:hover{
+    transform:scale(1.05);
+}
+
+
+#final{
+    display:none;
+    margin-top:80px;
+    color:#ff2e63;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ Para My Caporalita favorita ❤️</h1>
+
+<p>
+Hola Morcito ❤️<br><br>
+No pense que llegaria este momento , de volver a ser los mismos de antes . pero me alegra mucho que haya pasado . Nos separamos y tuvimos contacto cero , pero volvimos a nosotros porque el hilo puede estirarse , pero nunca romperse . y me gustaria saber si deseas ser nuevamente mi enamorada , la mujer que ame y respete . DICHO TODO ESTO...
+</p>
+
+<button id="startBtn">
+Haz click aquí 💌
+</button>
+
+<div id="contenido" style="display:none;">
+
+    <div class="question">
+        ¿Quieres volver a intentarlo?¿Quieres ser mi tilina XD?¿Quieres ser mi enamorada? 💖
+    </div>
+
+    <div class="buttons">
+
+        <button id="yes">
+            Sí 💕
+        </button>
+
+        <button id="no">
+            No 😢
+        </button>
+
+    </div>
+
+</div>
+
+<div id="final">
+
+<h2>¡¡Sabía que dirías que sí jsjsjs !! ❤️</h2>
+
+<p>
+Te amo muchísimo gorda , se que no nos veremos mucho pero dare lo mejor de mi 💖
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const final = document.getElementById("final");
+const startBtn = document.getElementById("startBtn");
+const contenido = document.getElementById("contenido");
+
+startBtn.addEventListener("click", ()=>{
+
+    startBtn.style.display = "none";
+
+    contenido.style.display = "block";
+
+});
+
+function moverBoton(){
+
+    const anchoPantalla = window.innerWidth - noBtn.offsetWidth;
+    const altoPantalla = window.innerHeight - noBtn.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * anchoPantalla);
+    const randomY = Math.floor(Math.random() * altoPantalla);
+
+    noBtn.style.position = "fixed";
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+}
+
+noBtn.addEventListener("mouseover", moverBoton);
+
+yesBtn.addEventListener("click", () => {
+
+    final.style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>
